@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,103 +10,178 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Tahoma,Arial;
- background:#0b1220;
- color:white;
- line-height:1.8;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#0b1120;
+ color:#f1f5f9;
+ line-height:1.9;
 }
+button{cursor:pointer;font-family:inherit}
 header{
- background:#111c2e;
- padding:20px;
+ background:#111c30;
+ padding:15px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #26364e;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8}
+.logo span{color:white}
+nav{display:flex;gap:20px;align-items:center}
+nav button{
+ background:none;border:0;color:white;font-size:14px;
+}
+nav button:hover{color:#38bdf8}
+.primary{
+ background:linear-gradient(100deg,#2563eb,#0891b2);
+ color:white;border:0;padding:12px 23px;
+ border-radius:10px;font-weight:bold;
+}
+.secondary{
+ background:#26364e;color:white;
+ border:1px solid #405574;
+ padding:11px 20px;border-radius:10px;
+}
+.container{max-width:1150px;margin:auto;padding:30px 18px}
+.hidden{display:none!important}
+
+/* الصفحة الرئيسية */
+.hero{
+ min-height:540px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  text-align:center;
- border-bottom:2px solid #2563eb;
+ padding:55px 20px;
+ background:
+ radial-gradient(circle at 50% 30%,#164e63 0%,transparent 45%),
+ linear-gradient(140deg,#101d34,#0b1120);
 }
-header h1{color:#38bdf8;margin:0}
-header p{color:#aaa}
-.container{
- display:grid;
- grid-template-columns:280px 1fr;
- gap:20px;
- padding:20px;
- max-width:1400px;
- margin:auto;
+.hero-content{max-width:780px}
+.python-icon{font-size:75px}
+.hero h1{font-size:clamp(30px,6vw,55px);line-height:1.5;margin:10px 0}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#b6c5d9;font-size:17px}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;margin-top:35px;
 }
-.sidebar,.content{
- background:#142238;
- padding:20px;
- border-radius:15px;
- border:1px solid #26364e;
+.feature{
+ background:#142238;border:1px solid #26364e;
+ padding:23px;border-radius:15px;text-align:center;
 }
-.sidebar h2{color:#38bdf8}
-#search{
- width:100%;
- padding:12px;
- border-radius:8px;
- border:0;
- margin-bottom:15px;
+.feature h3{color:#38bdf8}
+.feature p{color:#aab9cd;font-size:14px}
+
+/* صفحات الدروس */
+.page-title{text-align:center;margin:20px 0 30px}
+.page-title h1{color:#38bdf8}
+.page-title p{color:#aab9cd}
+.stats{
+ display:flex;gap:15px;justify-content:center;
+ flex-wrap:wrap;margin-bottom:25px;
 }
-.lesson-list{
- display:grid;
- gap:8px;
- max-height:600px;
- overflow:auto;
+.stat{
+ background:#17263c;padding:12px 22px;
+ border-radius:12px;text-align:center;
+ border:1px solid #30445e;
 }
-.lesson-list button{
- background:#1e3049;
- color:white;
- border:0;
- padding:12px;
- text-align:right;
- border-radius:8px;
- cursor:pointer;
+.stat strong{display:block;color:#38bdf8;font-size:23px}
+.stat small{color:#aab9cd}
+.search{
+ width:100%;padding:14px;background:#111c30;
+ color:white;border:1px solid #30445e;
+ border-radius:10px;margin-bottom:22px;font-size:15px;
 }
-.lesson-list button:hover,
-.lesson-list button.active{
- background:#2563eb;
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;
 }
-.content h2{color:#38bdf8}
-.content p{color:#d1d5db}
+.lesson-card{
+ background:#142238;border:1px solid #30445e;
+ border-radius:14px;padding:18px;
+ transition:.2s;
+}
+.lesson-card:hover{transform:translateY(-4px);border-color:#38bdf8}
+.lesson-card h3{font-size:16px}
+.lesson-card p{color:#aab9cd;font-size:13px}
+.lesson-card button{width:100%;margin-top:8px}
+.lesson-number{
+ display:inline-block;background:#123d58;
+ color:#7dd3fc;padding:3px 11px;
+ border-radius:7px;font-size:12px;
+}
+.project-card{border-color:#a16207}
+.project-card .lesson-number{background:#713f12;color:#fde68a}
+
+/* صفحة الدرس */
+.lesson-box{
+ max-width:900px;margin:auto;
+ background:#142238;border:1px solid #30445e;
+ padding:clamp(18px,4vw,35px);
+ border-radius:18px;
+}
+.lesson-top{
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;color:#9fb0c8;
+}
+.lesson-box h1{color:#38bdf8}
+.lesson-text{color:#d0dbea}
+.section-title{color:#7dd3fc;margin-top:30px}
 .code{
- direction:ltr;
- text-align:left;
- background:#050b14;
- color:#4ade80;
- padding:18px;
- border-radius:10px;
- overflow:auto;
- white-space:pre-wrap;
+ direction:ltr;text-align:left;
+ background:#050b14;color:#86efac;
+ padding:20px;border-radius:12px;
+ overflow:auto;white-space:pre;
+ font-size:14px;
 }
-button{
- cursor:pointer;
+.code-title{
+ display:flex;justify-content:space-between;
+ align-items:center;background:#0c1728;
+ padding:8px 13px;border-radius:10px 10px 0 0;
+ color:#9fb0c8;
 }
-.action{
- background:#2563eb;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:8px;
- margin:5px;
+.code-title button{
+ background:#263b57;color:white;
+ border:0;border-radius:7px;padding:6px 12px;
+}
+.code{margin-top:0;border-radius:0 0 10px 10px}
+.note{
+ background:#103444;border-right:4px solid #22d3ee;
+ padding:15px;border-radius:8px;margin:20px 0;
 }
 .exercise{
- background:#1e3049;
- padding:15px;
- border-radius:10px;
- margin-top:20px;
- border-right:4px solid #facc15;
+ background:#263248;border-right:4px solid #facc15;
+ padding:18px;border-radius:10px;margin-top:25px;
+}
+.exercise h3{color:#facc15}
+.lesson-navigation{
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;margin-top:30px;
 }
 .progress{
- background:#26364e;
- height:10px;
- border-radius:20px;
- overflow:hidden;
+ height:9px;background:#26364e;
+ border-radius:20px;overflow:hidden;margin:15px 0;
 }
-#bar{
- background:#22c55e;
- height:100%;
- width:0%;
+#progressBar{height:100%;background:#22c55e;width:0}
+footer{
+ text-align:center;padding:30px;color:#75869d;
+ border-top:1px solid #26364e;margin-top:50px;
 }
 @media(max-width:800px){
- .container{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}
+ header{padding:12px 4%}
+ nav{gap:10px}
+}
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr}
+ nav button{font-size:12px}
+ .logo{font-size:18px}
+ .lesson-navigation button{flex:1}
 }
 </style>
 </head>
@@ -113,344 +189,651 @@ button{
 <body>
 
 <header>
-<h1>🐍 أكاديمية Python</h1>
-<p>تعلم البرمجة من الصفر حتى الاحتراف</p>
+ <div class="logo">🐍 Python<span> Academy</span></div>
+ <nav>
+  <button onclick="home()">الرئيسية</button>
+  <button onclick="showLessons()">الدروس</button>
+  <button onclick="showLessons(true)">المشاريع</button>
+ </nav>
 </header>
 
-<div class="container">
+<!-- الصفحة الرئيسية -->
 
-<aside class="sidebar">
-<h2>📚 الدروس</h2>
+<section id="homePage">
 
-<div class="progress">
-<div id="bar"></div>
-</div>
-<p id="progressText">0 / 20 درس</p>
+ <div class="hero">
+  <div class="hero-content">
+   <div class="python-icon">🐍</div>
+   <h1>تعلم البرمجة مع <span>Python</span></h1>
+   <p>
+    مرحباً بك في أكاديمية Python.
+    ابدأ رحلتك في عالم البرمجة من الصفر،
+    وتعلم أهم المفاهيم من خلال 20 درساً
+    ومشاريع تطبيقية.
+   </p>
 
-<input id="search" placeholder="ابحث عن درس...">
+   <div class="hero-buttons">
+    <button class="primary" onclick="showLessons()">
+     ابدأ التعلم الآن ←
+    </button>
+    <button class="secondary" onclick="showLessons(true)">
+     اكتشف المشاريع
+    </button>
+   </div>
+  </div>
+ </div>
 
-<div class="lesson-list" id="lessonList"></div>
-</aside>
+ <div class="container">
+  <div class="page-title">
+   <h1>لماذا أكاديمية Python؟</h1>
+   <p>كل ما تحتاج إليه للانطلاق في عالم البرمجة.</p>
+  </div>
 
-<main class="content" id="content">
-<h2>مرحباً بك في أكاديمية Python!</h2>
-<p>اختر درساً من القائمة وابدأ رحلتك في تعلم البرمجة.</p>
-</main>
+  <div class="features">
+   <div class="feature">
+    <h1>📚</h1>
+    <h3>20 درساً</h3>
+    <p>دروس منظمة من الأساسيات إلى المشاريع.</p>
+   </div>
+   <div class="feature">
+    <h1>💻</h1>
+    <h3>أمثلة عملية</h3>
+    <p>تعلم من خلال أمثلة برمجية واضحة.</p>
+   </div>
+   <div class="feature">
+    <h1>🏆</h1>
+    <h3>مشاريع تطبيقية</h3>
+    <p>طبق ما تعلمته في ثلاثة مشاريع نهائية.</p>
+   </div>
+  </div>
 
-</div>
+  <div class="page-title" style="margin-top:55px">
+   <h1>ابدأ رحلتك اليوم!</h1>
+   <button class="primary" onclick="showLessons()">
+    عرض جميع الدروس
+   </button>
+  </div>
+ </div>
+</section>
+
+<!-- صفحة اختيار الدروس -->
+
+<section id="lessonsPage" class="hidden">
+ <div class="container">
+
+  <div class="page-title">
+   <h1 id="listTitle">📚 اختر الدرس الذي تريد تعلمه</h1>
+   <p>20 درساً لتعلم Python خطوة بخطوة.</p>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <strong>20</strong><small>درساً</small>
+   </div>
+   <div class="stat">
+    <strong>3</strong><small>مشاريع</small>
+   </div>
+   <div class="stat">
+    <strong id="doneCount">0</strong><small>دروس مكتملة</small>
+   </div>
+  </div>
+
+  <input class="search" id="search"
+   placeholder="🔎 ابحث عن درس..."
+   oninput="renderLessons()">
+
+  <div class="progress">
+   <div id="progressBar"></div>
+  </div>
+
+  <div class="grid" id="lessonGrid"></div>
+
+  <br>
+  <button class="secondary" onclick="home()">← العودة للرئيسية</button>
+ </div>
+</section>
+
+<!-- صفحة الدرس -->
+
+<section id="lessonPage" class="hidden">
+ <div class="container">
+
+  <div class="lesson-box" id="lessonContent"></div>
+
+ </div>
+</section>
+
+<footer>
+🐍 أكاديمية Python | تعلم، طبق، وابتكر.
+<br>
+منصة تعليمية مجانية للمبتدئين.
+</footer>
 
 <script>
 
-const lessons=[
+const lessons = [
 
-["مقدمة عن Python",
-"Python لغة برمجة سهلة وقوية، تستعمل في الذكاء الاصطناعي وتطوير المواقع وتحليل البيانات.",
-`print("Hello World!")
+{
+title:"مقدمة عن Python",
+desc:"تعرف على لغة Python واستعمالاتها.",
+text:"Python لغة برمجة سهلة القراءة وقوية، تستعمل في الذكاء الاصطناعي وتطوير المواقع وتحليل البيانات والأتمتة. تتميز ببساطة قواعدها ووضوح تعليماتها.",
+code:`print("Hello World!")
 print("مرحبا بك في Python")`,
-"اكتب برنامجاً يعرض اسمك على الشاشة."],
+note:"Python مناسبة للمبتدئين، ويمكنك استعمالها لبناء أنواع كثيرة من البرامج.",
+exercise:"اكتب برنامجاً يعرض اسمك على الشاشة."
+},
 
-["تثبيت Python",
-"لتشغيل برامج Python تحتاج إلى مفسر Python ومحرر أكواد مثل VS Code أو IDLE.",
-`print("Python is ready!")
-print(10+5)`,
-"أنشئ ملفاً باسم first.py."],
+{
+title:"تثبيت Python",
+desc:"تجهيز بيئة العمل والبدء بالبرمجة.",
+text:"يمكنك تثبيت Python من الموقع الرسمي python.org، ثم استعمال محرر مثل IDLE أو VS Code. على الهاتف يمكنك استخدام تطبيق يدعم تشغيل Python.",
+code:`print("Python is ready!")
+print(10 + 5)`,
+note:"احفظ برامجك بامتداد .py مثل first.py.",
+exercise:"أنشئ ملفاً باسم first.py وشغله."
+},
 
-["المتغيرات",
-"المتغيرات تستخدم لتخزين المعلومات والقيم.",
-`name = "Ahmed"
+{
+title:"المتغيرات",
+desc:"تعلم تخزين البيانات والمعلومات.",
+text:"المتغير اسم نستخدمه لتخزين قيمة. نكتب اسم المتغير ثم علامة = ثم القيمة.",
+code:`name = "Ahmed"
 age = 16
 city = "Agadir"
 
 print(name)
 print(age)
 print(city)`,
-"أنشئ متغيراً لاسمك وآخر لعمرك."],
+note:"استعمل أسماء واضحة للمتغيرات ولا تبدأ اسم المتغير برقم.",
+exercise:"أنشئ متغيراً لاسمك وآخر لعمرك."
+},
 
-["أنواع البيانات",
-"توجد أنواع مختلفة من البيانات مثل الأعداد والنصوص والقيم المنطقية.",
-`age = 15
+{
+title:"أنواع البيانات",
+desc:"تعلم الأنواع الأساسية في Python.",
+text:"int للأعداد الصحيحة، float للأعداد العشرية، str للنصوص، bool للقيم المنطقية.",
+code:`age = 15
 price = 12.5
 name = "Ali"
 student = True
 
 print(type(age))
 print(type(name))`,
-"أنشئ متغيراً من كل نوع."],
+note:"يمكن معرفة نوع القيمة باستعمال type().",
+exercise:"أنشئ متغيراً من كل نوع."
+},
 
-["الإدخال والإخراج",
-"نستعمل print لعرض المعلومات و input للحصول على معلومات من المستخدم.",
-`name = input("ما اسمك؟ ")
-print("مرحبا",name)
+{
+title:"الإدخال والإخراج",
+desc:"استقبال المعلومات من المستخدم.",
+text:"نستعمل print لعرض المعلومات، وinput لاستقبال المعلومات من المستخدم. القيمة الناتجة عن input تكون نصاً، ويمكن تحويلها إلى عدد باستعمال int أو float.",
+code:`name = input("ما اسمك؟ ")
+print("مرحبا", name)
 
 age = int(input("عمرك؟ "))
-print(age+1)`,
-"اطلب اسم المستخدم واعرض رسالة ترحيب."],
+print(age + 1)`,
+note:"استعمل int عندما تريد تحويل الإدخال إلى عدد صحيح.",
+exercise:"اكتب برنامجاً يسأل المستخدم عن اسمه ومدينته."
+},
 
-["العمليات الحسابية",
-"يمكن استعمال Python لإجراء العمليات الحسابية.",
-`a = 10
+{
+title:"العمليات الحسابية",
+desc:"الجمع والطرح والضرب والقسمة.",
+text:"تدعم Python العمليات الحسابية الأساسية، كما تدعم باقي القسمة والأس.",
+code:`a = 10
 b = 5
 
-print(a+b)
-print(a-b)
-print(a*b)
-print(a/b)
-print(a**2)`,
-"احسب مجموع عددين."],
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a % b)
+print(a ** 2)`,
+note:"الرمز ** لحساب الأس، والرمز % لحساب باقي القسمة.",
+exercise:"اطلب عددين من المستخدم واعرض مجموعهما."
+},
 
-["النصوص Strings",
-"النصوص عبارة عن مجموعة من الحروف والكلمات.",
-`name = "Python"
+{
+title:"النصوص Strings",
+desc:"التعامل مع الكلمات والحروف.",
+text:"النصوص عبارة عن سلسلة من الحروف. يمكنك استعمال upper لتحويل الحروف إلى كبيرة وlower لتحويلها إلى صغيرة وlen لحساب عدد الحروف.",
+code:`name = "Python"
 
 print(name.upper())
 print(name.lower())
 print(name[0])
 print(len(name))`,
-"اطبع اسمك بالأحرف الكبيرة والصغيرة."],
+note:"يبدأ الفهرس في النصوص من الصفر.",
+exercise:"اطبع اسمك بالأحرف الكبيرة والصغيرة."
+},
 
-["الشروط If",
-"الشروط تجعل البرنامج يتخذ قرارات مختلفة.",
-`age = 18
+{
+title:"الشروط If",
+desc:"جعل البرنامج يتخذ القرارات.",
+text:"نستعمل if لاختبار شرط، وelse لتنفيذ تعليمات بديلة إذا لم يتحقق الشرط.",
+code:`age = 18
 
 if age >= 18:
     print("بالغ")
 else:
     print("قاصر")`,
-"اكتب برنامجاً يحدد هل العدد موجب أم سالب."],
+note:"لا تنس النقطتين والمسافة البادئة بعد if وelse.",
+exercise:"اكتب برنامجاً يحدد هل العدد موجب أم سالب."
+},
 
-["العوامل المنطقية",
-"نستعمل and و or و not لربط الشروط.",
-`age = 17
+{
+title:"العوامل المنطقية",
+desc:"استعمال and وor وnot.",
+text:"and تعني أن جميع الشروط يجب أن تتحقق. or تعني تحقق شرط واحد على الأقل. not تعكس القيمة المنطقية.",
+code:`age = 17
+
 if age >= 13 and age <= 18:
-    print("مراهق")`,
-"تحقق هل عمر المستخدم بين 10 و20."],
+    print("مراهق")
 
-["حلقة While",
-"تسمح while بتكرار التعليمات ما دام الشرط صحيحاً.",
-`number = 1
+if age < 10 or age > 60:
+    print("خارج المجال")`,
+note:"يمكن استعمال أكثر من شرط داخل if.",
+exercise:"تحقق هل عمر المستخدم بين 10 و20."
+},
+
+{
+title:"حلقة While",
+desc:"تكرار الأوامر باستعمال شرط.",
+text:"تكرر while التعليمات ما دام الشرط صحيحاً. يجب تغيير قيمة المتغير داخل الحلقة حتى لا تصبح لا نهائية.",
+code:`number = 1
 
 while number <= 5:
     print(number)
     number += 1`,
-"اطبع الأعداد من 1 إلى 20."],
+note:"number += 1 تعني زيادة العدد بواحد.",
+exercise:"اطبع الأعداد من 1 إلى 20."
+},
 
-["حلقة For",
-"تستعمل for لتكرار الأوامر أو المرور على عناصر مجموعة.",
-`for i in range(1,11):
+{
+title:"حلقة For",
+desc:"التكرار باستعمال range.",
+text:"تسمح for بالمرور على العناصر أو تكرار التعليمات عدداً محدداً من المرات. range(1,11) تنتج الأعداد من 1 إلى 10.",
+code:`for i in range(1, 11):
+    print(i)
+
+for i in range(2, 11, 2):
     print(i)`,
-"اطبع جدول ضرب العدد 7."],
+note:"القيمة الأخيرة في range لا تدخل ضمن النتائج.",
+exercise:"اطبع جدول ضرب العدد 7."
+},
 
-["القوائم Lists",
-"القوائم تسمح بتخزين عدة عناصر في متغير واحد.",
-`fruits = ["Apple","Banana","Orange"]
+{
+title:"القوائم Lists",
+desc:"تخزين عدة عناصر في قائمة.",
+text:"القائمة تسمح بتخزين مجموعة من العناصر. نستخدم append لإضافة عنصر وremove لحذف عنصر.",
+code:`fruits = ["Apple", "Banana", "Orange"]
 
 print(fruits[0])
 
 fruits.append("Grape")
-print(fruits)`,
-"أنشئ قائمة تحتوي على خمسة أسماء."],
+fruits.remove("Banana")
 
-["Tuples",
-"تشبه القوائم لكنها غير قابلة للتعديل.",
-`colors = ("Red","Green","Blue")
+print(fruits)`,
+note:"القوائم قابلة للتعديل بعد إنشائها.",
+exercise:"أنشئ قائمة تحتوي على خمسة أسماء."
+},
+
+{
+title:"Tuples",
+desc:"التعامل مع المجموعات الثابتة.",
+text:"Tuple تشبه القائمة لكنها غير قابلة للتعديل بعد إنشائها. نكتب عناصرها عادة بين قوسين.",
+code:`colors = ("Red", "Green", "Blue")
 
 print(colors[0])
 print(len(colors))`,
-"أنشئ Tuple فيها ثلاثة ألوان."],
+note:"استعمل tuple عندما لا تحتاج إلى تعديل العناصر.",
+exercise:"أنشئ tuple تضم ثلاثة ألوان."
+},
 
-["Dictionaries",
-"القواميس تخزن البيانات باستعمال المفاتيح والقيم.",
-`student = {
-    "name":"Ahmed",
-    "age":16,
-    "city":"Agadir"
+{
+title:"Dictionaries",
+desc:"تخزين المعلومات بالمفاتيح والقيم.",
+text:"القواميس تخزن البيانات في شكل مفتاح وقيمة. يمكن الوصول إلى القيمة باستعمال المفتاح.",
+code:`student = {
+    "name": "Ahmed",
+    "age": 16,
+    "city": "Agadir"
 }
 
-print(student["name"])`,
-"أنشئ قاموساً يحتوي على معلومات كتاب."],
+print(student["name"])
 
-["الدوال Functions",
-"الدوال تسمح بإعادة استعمال الكود وتنظيم البرامج.",
-`def hello(name):
-    print("Hello",name)
+student["age"] = 17`,
+note:"كل مفتاح داخل القاموس يجب أن يكون فريداً.",
+exercise:"أنشئ قاموساً يحتوي على معلومات كتاب."
+},
 
-hello("Ahmed")`,
-"أنشئ دالة تحسب مربع عدد."],
+{
+title:"الدوال Functions",
+desc:"إنشاء دوال وإعادة استعمال الكود.",
+text:"الدالة مجموعة من الأوامر تحت اسم محدد. نعرف الدالة باستعمال def، ونستعمل return لإرجاع نتيجة.",
+code:`def hello(name):
+    print("Hello", name)
 
-["المعاملات الافتراضية",
-"يمكن إعطاء الدالة قيمة افتراضية للمعاملات.",
-`def welcome(name, city="Agadir"):
-    print(name,city)
+hello("Ahmed")
+
+def square(number):
+    return number * number
+
+print(square(5))`,
+note:"الدوال تساعدك على تنظيم البرنامج وتجنب تكرار الأوامر.",
+exercise:"أنشئ دالة تحسب مربع عدد."
+},
+
+{
+title:"المعاملات الافتراضية",
+desc:"إعداد قيم افتراضية للدوال.",
+text:"يمكن إعطاء معامل الدالة قيمة افتراضية تستعمل إذا لم يقدم المستخدم قيمة أخرى.",
+code:`def welcome(name, city="Agadir"):
+    print(name, city)
 
 welcome("Ali")
-welcome("Sara","Rabat")`,
-"أنشئ دالة تستقبل الاسم والمدينة."],
+welcome("Sara", "Rabat")`,
+note:"المعاملات ذات القيم الافتراضية توضع عادة بعد المعاملات العادية.",
+exercise:"أنشئ دالة تستقبل الاسم والمدينة، واجعل المدينة اختيارية."
+},
 
-["معالجة الأخطاء",
-"نستعمل try و except للتعامل مع بعض الأخطاء.",
-`try:
+{
+title:"معالجة الأخطاء",
+desc:"استعمال try وexcept.",
+text:"نستعمل try لتجربة تنفيذ تعليمات قد تسبب خطأ، وexcept لمعالجة نوع الخطأ وتقديم رسالة مناسبة.",
+code:`try:
     age = int(input("Age: "))
     print(age)
+
 except ValueError:
-    print("Enter a number")`,
-"عالج خطأ إدخال نص بدل عدد."],
+    print("Enter a valid number")`,
+note:"ValueError يحدث عندما تكون القيمة غير مناسبة للتحويل المطلوب.",
+exercise:"اكتب برنامجاً يعالج إدخال نص بدل عدد."
+},
 
-["الملفات",
-"يمكننا كتابة المعلومات داخل الملفات وقراءتها.",
-`with open("test.txt","w") as f:
-    f.write("Hello Python")
+/* المشروع الأول */
 
-with open("test.txt","r") as f:
-    print(f.read())`,
-"أنشئ ملفاً واكتب داخله اسمك."],
-
-["المكتبات",
-"المكتبات توفر أدوات جاهزة تساعدنا على البرمجة.",
-`import math
-import random
-
-print(math.sqrt(81))
-print(random.randint(1,10))`,
-"استعمل مكتبة math لحساب جذر 144."],
-
-["مشروع آلة حاسبة",
-"سنستعمل المتغيرات والإدخال والشروط لإنشاء آلة حاسبة بسيطة.",
-`a = float(input("First number: "))
+{
+title:"المشروع 1: آلة حاسبة",
+desc:"إنشاء آلة حاسبة باستعمال الشروط.",
+project:true,
+text:"في هذا المشروع سنجمع ما تعلمناه لإنشاء آلة حاسبة. يطلب البرنامج رقمين وعملية حسابية، ثم يعرض النتيجة.",
+code:`a = float(input("First number: "))
 op = input("Operation (+,-,*,/): ")
 b = float(input("Second number: "))
 
 if op == "+":
-    print(a+b)
+    print(a + b)
+
 elif op == "-":
-    print(a-b)
+    print(a - b)
+
 elif op == "*":
-    print(a*b)
+    print(a * b)
+
 elif op == "/":
     if b != 0:
-        print(a/b)
+        print(a / b)
     else:
         print("Cannot divide by zero")
+
 else:
     print("Invalid operation")`,
-"طوّر الآلة الحاسبة وأضف إليها عمليات جديدة."]
+note:"يمكنك تطوير الآلة الحاسبة بإضافة عمليات مثل الأس وباقي القسمة.",
+exercise:"أضف عملية باقي القسمة % إلى الآلة الحاسبة."
+},
+
+/* المشروع الثاني */
+
+{
+title:"المشروع 2: لعبة تخمين الرقم",
+desc:"إنشاء لعبة تفاعلية باستعمال random وwhile.",
+project:true,
+text:"في هذا المشروع سيختار البرنامج رقماً عشوائياً بين 1 و20، وعلى المستخدم محاولة تخمينه. سيخبره البرنامج هل الرقم أكبر أم أصغر.",
+code:`import random
+
+secret = random.randint(1, 20)
+attempts = 0
+
+print("Guess the number!")
+
+while True:
+    guess = int(input("Your guess: "))
+    attempts += 1
+
+    if guess < secret:
+        print("Too small!")
+
+    elif guess > secret:
+        print("Too big!")
+
+    else:
+        print("Correct!")
+        print("Attempts:", attempts)
+        break`,
+note:"مكتبة random توفر أدوات للاختيار العشوائي.",
+exercise:"طوّر اللعبة بإضافة عدد أقصى للمحاولات ورسالة عند الخسارة."
+},
+
+/* المشروع الثالث */
+
+{
+title:"المشروع 3: نظام إدارة الطلاب",
+desc:"إنشاء برنامج لإدارة أسماء الطلاب ونقطهم.",
+project:true,
+text:"في المشروع الأخير سنبني نظاماً بسيطاً لتخزين أسماء الطلاب ونقطهم باستعمال القواميس والقوائم والدوال والحلقات.",
+code:`students = {}
+
+def add_student():
+    name = input("Student name: ")
+    mark = float(input("Student mark: "))
+    students[name] = mark
+
+def show_students():
+    for name, mark in students.items():
+        print(name, ":", mark)
+
+def average():
+    if students:
+        result = sum(students.values()) / len(students)
+        print("Average:", result)
+    else:
+        print("No students yet")
+
+while True:
+    print("\\n1. Add student")
+    print("2. Show students")
+    print("3. Average")
+    print("4. Exit")
+
+    choice = input("Choose: ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        show_students()
+    elif choice == "3":
+        average()
+    elif choice == "4":
+        break
+    else:
+        print("Invalid choice")`,
+note:"هذا المشروع يجمع عدة مفاهيم تعلمتها خلال الدورة.",
+exercise:"أضف خاصية البحث عن طالب باسمه، وخاصية حذف طالب من القائمة."
+}
 
 ];
 
-let completed = JSON.parse(
- localStorage.getItem("completedPython") || "[]"
+let completed=JSON.parse(
+ localStorage.getItem("pythonAcademyDone")||"[]"
 );
 
-let current = 0;
+let current=0;
 
-function updateProgress(){
- document.getElementById("bar").style.width =
- (completed.length/20*100)+"%";
-
- document.getElementById("progressText").textContent =
- completed.length+" / 20 درس";
+function hideAll(){
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("lessonsPage").classList.add("hidden");
+ document.getElementById("lessonPage").classList.add("hidden");
 }
 
-function renderList(filter=""){
- const list=document.getElementById("lessonList");
- list.innerHTML="";
+function home(){
+ hideAll();
+ document.getElementById("homePage").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function showLessons(projectsOnly=false){
+ hideAll();
+ document.getElementById("lessonsPage").classList.remove("hidden");
+
+ document.getElementById("listTitle").textContent=
+ projectsOnly?"🏆 المشاريع التطبيقية":"📚 اختر الدرس الذي تريد تعلمه";
+
+ document.getElementById("search").value="";
+ renderLessons(projectsOnly);
+ window.scrollTo(0,0);
+}
+
+function renderLessons(projectsOnly=false){
+ const grid=document.getElementById("lessonGrid");
+ const search=document.getElementById("search").value.toLowerCase();
+
+ grid.innerHTML="";
 
  lessons.forEach((lesson,i)=>{
-  if(!lesson[0].includes(filter)) return;
 
-  let button=document.createElement("button");
+  if(projectsOnly&&!lesson.project)return;
+  if(!lesson.title.toLowerCase().includes(search))return;
 
-  button.textContent=
-  (completed.includes(i)?"✓ ":"")+
-  (i+1)+". "+lesson[0];
+  const card=document.createElement("div");
+  card.className="lesson-card"+(lesson.project?" project-card":"");
 
-  if(i===current) button.classList.add("active");
+  const status=completed.includes(i)?"✓ مكتمل":"ابدأ الدرس";
 
-  button.onclick=()=>showLesson(i);
+  card.innerHTML=`
+   <span class="lesson-number">
+    ${lesson.project?"🏆 مشروع":"الدرس "+(i+1)}
+   </span>
+   <h3>${lesson.title}</h3>
+   <p>${lesson.desc}</p>
+   <button class="primary">${status} ←</button>
+  `;
 
-  list.appendChild(button);
+  card.querySelector("button").onclick=()=>showLesson(i);
+
+  grid.appendChild(card);
  });
+ updateProgress();
+}
+
+function updateProgress(){
+ document.getElementById("doneCount").textContent=completed.length;
+ document.getElementById("progressBar").style.width=
+ (completed.length/20*100)+"%";
 }
 
 function showLesson(index){
-
  current=index;
+ const l=lessons[index];
 
- const lesson=lessons[index];
+ hideAll();
+ document.getElementById("lessonPage").classList.remove("hidden");
 
- document.getElementById("content").innerHTML=`
+ const content=document.getElementById("lessonContent");
 
- <h2>الدرس ${index+1}: ${lesson[0]}</h2>
+ content.innerHTML=`
+  <div class="lesson-top">
+   <span>${l.project?"🏆 مشروع تطبيقي":"📚 الدرس "+(index+1)+" من 20"}</span>
+   <span>${completed.includes(index)?"✓ مكتمل":"قيد التعلم"}</span>
+  </div>
 
- <p>${lesson[1]}</p>
+  <h1>${l.title}</h1>
 
- <h3>💻 مثال تطبيقي</h3>
+  <p class="lesson-text">${l.text}</p>
 
- <pre class="code" id="code">${lesson[2]}</pre>
+  <h2 class="section-title">💻 المثال البرمجي</h2>
 
- <button class="action" onclick="copyCode()">
- نسخ الكود
- </button>
+  <div class="code-title">
+   <span>Python Code</span>
+   <button onclick="copyCode()">نسخ الكود</button>
+  </div>
 
- <div class="exercise">
- <h3>✍️ تمرين تطبيقي</h3>
- <p>${lesson[3]}</p>
- </div>
+  <pre class="code" id="code">${escapeHTML(l.code)}</pre>
 
- <br>
+  <div class="note">
+   💡 <strong>ملاحظة:</strong><br>${l.note}
+  </div>
 
- <button class="action"
- onclick="showLesson(${Math.max(0,index-1)})">
- الدرس السابق
- </button>
+  <div class="exercise">
+   <h3>✍️ التمرين التطبيقي</h3>
+   <p>${l.exercise}</p>
+  </div>
 
- <button class="action"
- onclick="markComplete()">
- ${completed.includes(index)?"✓ مكتمل":"إكمال الدرس"}
- </button>
+  <div class="lesson-navigation">
+   <button class="secondary"
+    onclick="showLesson(${Math.max(0,index-1)})"
+    ${index===0?"disabled":""}>
+    ← الدرس السابق
+   </button>
 
- <button class="action"
- onclick="showLesson(${Math.min(19,index+1)})">
- الدرس التالي
- </button>
+   <button class="primary"
+    onclick="markComplete()">
+    ${completed.includes(index)?"✓ مكتمل":"إكمال الدرس"}
+   </button>
 
+   <button class="secondary"
+    onclick="showLesson(${Math.min(19,index+1)})"
+    ${index===19?"disabled":""}>
+    الدرس التالي →
+   </button>
+  </div>
+
+  <br>
+  <button class="secondary" onclick="showLessons()">
+   ☰ العودة إلى قائمة الدروس
+  </button>
  `;
 
- renderList(document.getElementById("search").value);
+ window.scrollTo(0,0);
+}
+
+function escapeHTML(text){
+ return text
+ .replaceAll("&","&amp;")
+ .replaceAll("<","&lt;")
+ .replaceAll(">","&gt;");
 }
 
 function markComplete(){
-
  if(!completed.includes(current)){
   completed.push(current);
  }
-
  localStorage.setItem(
-  "completedPython",
+  "pythonAcademyDone",
   JSON.stringify(completed)
  );
-
  updateProgress();
  showLesson(current);
 }
 
 function copyCode(){
  const code=document.getElementById("code").innerText;
- navigator.clipboard.writeText(code)
- .then(()=>alert("تم نسخ الكود!"))
- .catch(()=>alert("حدد الكود وانسخه يدوياً."));
+
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(code)
+  .then(()=>alert("تم نسخ الكود بنجاح!"))
+  .catch(()=>alert("حدد الكود وانسخه يدوياً."));
+ }else{
+  alert("حدد الكود وانسخه يدوياً.");
+ }
 }
 
-document.getElementById("search").addEventListener(
- "input",
- e=>renderList(e.target.value)
-);
-
-renderList();
 updateProgress();
 
 </script>
 </body>
 </html>
+
 
 
 
